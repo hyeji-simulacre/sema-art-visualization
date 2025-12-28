@@ -1,0 +1,29 @@
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+
+Table GENRE {
+  prdct_cl_nm integer [primary key]
+  prdct_nm_korean integer
+}
+
+Table ARTIST {
+  writr_nm integer [primary key]
+  prdct_nm_korean integer
+  prdct_nm_eng integer
+}
+
+Table ARTWORK {
+  prdct_cl_nm integer
+  prdct_nm_korean integer [primary key]
+  prdct_nm_eng integer
+  prdct_stndrd varchar
+  matrl_technic varchar
+  writr_nm integer
+  main_image varchar
+  thumb_image varchar
+}
+
+// 잘못된/존재하지 않는 테이블 참조 삭제 (user_posts, posts.* 제거)
+// Ref 방향과 대상 테이블/컬럼을 실제 존재하는 것으로 수정
+Ref: GENRE.prdct_cl_nm < ARTWORK.prdct_cl_nm
+Ref: ARTIST.writr_nm  < ARTWORK.writr_nm
